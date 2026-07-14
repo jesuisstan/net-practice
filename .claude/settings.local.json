@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude mcp *)",
+      "Bash(nohup python3 -m http.server 49242)",
+      "Bash(curl -sI http://localhost:49242)",
+      "mcp__chrome-devtools__new_page",
+      "mcp__chrome-devtools__take_snapshot",
+      "mcp__chrome-devtools__fill",
+      "mcp__chrome-devtools__click",
+      "mcp__chrome-devtools__take_screenshot",
+      "Read(//home/stan/**)",
+      "Read(//home/stan/Downloads/**)",
+      "mcp__chrome-devtools__fill_form"
+    ]
+  }
+}
