@@ -10,8 +10,8 @@ missing default gateways, and incomplete routing tables — so that every host,
 router, and switch on a simulated diagram can actually reach its intended
 targets.
 
-The project ships a small local web application (`net_practice_starting/`) that
-displays a network diagram for each of 10 levels. Each level lists one or more
+The project ships a small local web application (`subj/net_practice_starting/`)
+that displays a network diagram for each of 10 levels. Each level lists one or more
 goals (e.g. "host A needs to communicate with host B") that must turn green
 before moving on. The exercises get progressively harder: level 1 is a single
 directly-connected pair of hosts, and level 10 is a four-host, two-router,
@@ -27,7 +27,7 @@ addressing/routing logic behind the fix, written in both English and Russian.
 ### Running the training interface
 
 ```sh
-cd net_practice_starting
+cd subj/net_practice_starting
 ./run.sh
 ```
 
@@ -36,7 +36,7 @@ default browser. If it doesn't work automatically, start the server manually
 and open the page yourself:
 
 ```sh
-cd net_practice_starting
+cd subj/net_practice_starting
 python3 -m http.server 49242
 # then open http://localhost:49242 in your browser
 ```
@@ -52,6 +52,34 @@ fields (grayed-out fields are fixed and cannot be changed). Edit the
 unshaded fields until every goal listed at the top reports **OK**, using the
 **Check again** button to validate your changes and the log panel at the
 bottom to diagnose failures.
+
+### Subnetting arithmetic (a calculator is enough)
+
+No programming is required to solve any level, but a good chunk of the work is
+arithmetic on IP addresses and masks, which is much less error-prone with a
+calculator (e.g. `bc`) than by hand:
+
+- **Mask ↔ block size.** A mask octet of `192` means a block size of
+  `256 - 192 = 64`; a `/30` (`255.255.255.252`) means block size
+  `256 - 252 = 4`. Knowing the block size tells you where one subnet ends and
+  the next begins.
+- **Network / broadcast address.** For an address `a.b.c.d` with block size
+  `n` on the last relevant octet, the network address is `d - (d % n)` and the
+  broadcast address is `network + n - 1`; everything strictly between them is
+  a usable host address.
+- **CIDR ↔ dotted mask.** A `/N` mask's last non-`255` octet equals
+  `256 - 2^(8 - N mod 8)` — handy since some levels display the mask as
+  `/N` and others as a dotted address.
+- **Checking two subnets don't overlap.** Levels from **7** onward require
+  **VLSM** (splitting one address block into several smaller, differently
+  sized subnets — e.g. one `/24` cut into a `/27`, a `/28`, and a `/30` for
+  three different links). A calculator makes it quick to confirm that the
+  ranges you pick don't collide, which otherwise shows up as a
+  *"Correct IP reached but wrong host"* error in the interface.
+- Levels **8** and **10** go a step further: the simulated Internet node only
+  has one or a few fixed/route slots, so every "inside" subnet that must be
+  reachable from it has to be carved out of (and fit inside) the same
+  supernet — again just block-size and range arithmetic.
 
 ### Exporting a configuration
 

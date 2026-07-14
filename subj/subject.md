@@ -21,11 +21,11 @@ Repository layout (where everything actually lives):
 
   net-practice/
   ├── README.md              the project README (see "Readme Requirements" below)
-  ├── net_practice_starting/ the training interface + run.sh (untouched, as provided)
-  ├── subj/                  this subject file and its reference screenshots
+  ├── subj/                  subject text, reference screenshots, and the training app
   │   ├── subject.md
   │   ├── Screenshot-01.png
-  │   └── Screenshot-02.png
+  │   ├── Screenshot-02.png
+  │   └── net_practice_starting/  the training interface + run.sh (untouched, as provided)
   └── level-01/ … level-10/  one folder per level, each containing:
         ├── explanation.md          bilingual (EN + RU) write-up of the fix
         ├── Screenshot-levelXX.png  screenshot of the level with all goals OK
@@ -44,7 +44,7 @@ interface that you will open in your web browser.
 This project involves solving **networking problems** to make a network function prop-
 erly.
 
-- First, check the file attached to the project’s page in the folder ../net_practice_starting (at the repository root).
+- First, check the file attached to the project’s page in the folder ./net_practice_starting (inside this subj/ folder).
 - In this folder, run therun.shfile. This shell script will launch a web server and open your preferred web browser to the dedicated page.
 - This interface should open in your web browser. Example is on Screenshot-01.png
 
