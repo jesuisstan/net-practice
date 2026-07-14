@@ -81,6 +81,30 @@ calculator (e.g. `bc`) than by hand:
   reachable from it has to be carved out of (and fit inside) the same
   supernet — again just block-size and range arithmetic.
 
+A worked `bc` session for a concrete case (level 8's Office LAN,
+`152.170.73.1/27`):
+
+```sh
+$ bc
+256 - 224            # mask octet 224 (/27) -> block size
+32
+1 - (1 % 32)          # network address of host octet .1
+0
+0 + 32 - 1            # broadcast address of that block
+31
+256 - 2^(8 - 30 % 8)  # dotted mask for a /30
+252
+```
+
+Only plain arithmetic is typed in — `bc` never sees an IP address or a mask,
+just the numbers this project's formulas above turn them into, which keeps
+it well inside "a simple calculator such as `bc`". Anything that accepts an
+IP/CIDR directly and returns the subnet for you (an online subnet
+calculator, a script, an AI assistant, etc.) is an external tool, not a
+calculator, and should not be used during a supervised evaluation — only
+`bc` (or an equivalent plain scientific calculator) doing the arithmetic
+above.
+
 ### Exporting a configuration
 
 Once a level is solved, click **Get my config** to download a small JSON file
