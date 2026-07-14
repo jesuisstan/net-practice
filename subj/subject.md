@@ -17,6 +17,23 @@ fault gateway**.
 You must complete 10 levels (i.e., 10 exercises), create explanation files with breaf but clear, even for an amateur, discription why it should be this way, add screenshot files with properly field-in task props, submit them to the belonging folder corresponding level (task). Descriptions should be in both english and russian.
 
 ```
+Repository layout (where everything actually lives):
+
+  net-practice/
+  ├── README.md              the project README (see "Readme Requirements" below)
+  ├── net_practice_starting/ the training interface + run.sh (untouched, as provided)
+  ├── subj/                  this subject file and its reference screenshots
+  │   ├── subject.md
+  │   ├── Screenshot-01.png
+  │   └── Screenshot-02.png
+  └── level-01/ … level-10/  one folder per level, each containing:
+        ├── explanation.md          bilingual (EN + RU) write-up of the fix
+        ├── Screenshot-levelXX.png  screenshot of the level with all goals OK
+        └── levelN.json             the config exported via "Get my config"
+```
+
+
+```
 In this activity, the networks you will work with are simulated
 and are not real networks. They will be available via a training
 interface that you will open in your web browser.
@@ -27,7 +44,7 @@ interface that you will open in your web browser.
 This project involves solving **networking problems** to make a network function prop-
 erly.
 
-- First, check the file attached to the project’s page in the folder ./net_practice_starting.
+- First, check the file attached to the project’s page in the folder ../net_practice_starting (at the repository root).
 - In this folder, run therun.shfile. This shell script will launch a web server and open your preferred web browser to the dedicated page.
 - This interface should open in your web browser. Example is on Screenshot-01.png
 
@@ -55,7 +72,7 @@ adjusting the available configuration so that the network functions properly. Th
 two buttons you can use:
 
 - **[Check again]** to verify whether your configuration is correct.
-- **[Get my config]** to download your configuration whenever you need to; you will need it when submitting your assignment. Store it folder dedicated to level number.
+- **[Get my config]** to download your configuration whenever you need to; you will need it when submitting your assignment. Store it in the folder dedicated to that level number, i.e. `level-XX/` at the repository root (see the repository layout above).
 
 When you have successfully completed a level, a new button will appear. Click this button to proceed to the next level.
 
@@ -63,7 +80,7 @@ When you have successfully completed a level, a new button will appear. Click th
 ```
 Before moving to the next level, don’t forget to export your
 configuration using the Get my config button so you can add it to
-corresponding folder.
+the corresponding level-XX/ folder at the repository root.
 ```
 
 At the bottom of the page, you will see logs. They can help you understand why your configuration is incorrect, for example, if a **gateway** is missing or an **IP address** is invalid.
@@ -106,7 +123,8 @@ _Any required additions will be explicitly listed below._
 - The **Instructions** section must explain how to run the training interface (e.g.,
     usingrun.sh), how to export configurations, and submission requirements.
 - **Submission details** must state that 10 exported configuration files (one per level)
-    must be placed at the repository root.
+    must be placed in each level's own `level-XX/` folder at the repository root (no
+    root-level duplicates).
 
 
 ```
